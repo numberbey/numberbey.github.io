@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KÜLTÜRK — Türk Kültürünü Yaşat</title>
+  <meta name="description" content="Türk Kültürünün Yaşatılması ve Bu Değerlerin Sanal Ortamda Kayıt Altına Alınarak Nesilden Nesile Aktarılması." />
+  <meta name="theme-color" content="#8B0000" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sade Üst Menü -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <button class="brand" data-tab="home" aria-label="Ana Sayfa" style="background:none;border:none;cursor:pointer;padding:0;text-align:left;">
+        <span class="brand-emblem" aria-hidden="true">☪</span>
+        <div>
+          <strong>KÜLTÜRK</strong>
+          <small>Nesilden Nesile Türk Kültürü</small>
+        </div>
+      </button>
+
+      <nav class="nav-links" aria-label="Ana Menü">
+        <button class="nav-btn active" data-tab="home">Ana Sayfa</button>
+        <button class="nav-btn" data-tab="family">🎙️ Aile & Sesler</button>
+        <button class="nav-btn" data-tab="flags">🚩 Bayrak Oyunu</button>
+        <button class="nav-btn" data-tab="cards">📜 Kültür Kartları</button>
+        <button class="nav-btn" data-tab="podcasts">🎧 Podcastler</button>
+        <button class="nav-btn" data-tab="flashcards">🃏 Flascard</button>
+        <button class="nav-btn" data-tab="sayings">💬 Deyim & Atasözü</button>
+        <button class="nav-btn" data-tab="quotes">📜 Eski Metinler</button>
+        <button class="btn btn-outline btn-sm" id="btn-daily-notif" type="button" title="Günlük Kültür Bildirimi">🔔 Günlük Bildirim</button>
+        <button class="theme-toggle-btn" id="btn-theme-toggle" type="button" aria-label="Karanlık Modu Aç/Kapat" title="Tema Değiştir">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== ANA SAYFA (KARŞILAMA MENÜSÜ) ==================== -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero">
+        <div class="hero-badge">Kültürel Miras Platformu</div>
+        <h1>Köklerimizden Geleceğe:<br /><span>Türk Kültürünü Yaşat</span></h1>
+        <p class="hero-desc">
+          Türk Kültürünün Yaşatılması ve Bu Değerlerin Sanal Ortamda Kayıt Altına Alınarak Nesilden Nesile Aktarılması.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-tab="family">🎙️ Aile Hikayelerine Git</button>
+          <button class="btn btn-outline" data-tab="flags">🚩 Bayrak Oyunu Oyna</button>
+        </div>
+        <div id="daily-notif-bar" class="card" style="margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; text-align: left;">
+          <div>
+            <strong>🔔 Günlük Türk Kültürü Bildirimi</strong>
+            <p id="notif-status" class="muted" style="margin: 0.25rem 0 0; font-size: 0.9rem;">Her gün yeni bir Türk kültürü bilgisi, atasözü veya Öztürkçe kelime bildirimi alın.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button class="btn btn-primary btn-sm" id="btn-enable-notif" type="button">🔔 Bildirimleri Aç</button>
+            <button class="btn btn-outline btn-sm" id="btn-test-notif" type="button">Test Bildirimi Gönder</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-item">
+          <strong id="stat-stories">0</strong>
+          <span>Kayıtlı Ata Hikayesi</span>
+        </div>
+        <div class="stat-item">
+          <strong id="stat-members">0</strong>
+          <span>Aile Ağacı Üyesi</span>
+        </div>
+        <div class="stat-item">
+          <strong id="stat-flags">17</strong>
+          <span>Tarihî Türk Bayrağı</span>
+        </div>
+        <div class="stat-item">
+          <strong id="stat-cards">12</strong>
+          <span>Kültür Eseri Kartı</span>
+        </div>
+        <div class="stat-item">
+          <strong id="stat-podcasts">10</strong>
+          <span>Öğrenci Podcasti</span>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card" data-tab="family">
+          <div class="feature-icon">🌳</div>
+          <h2>1. Ata Sesleri & Aile Ağacı</h2>
+          <p>
+            Yaşlılarımız büyük butonlu ses kaydedici ile anılarını kaydetsin; aile bireyleri kendi bilgilerini
+            girerek soy ağacındaki büyüklerin hikayelerini dinlesin.
+          </p>
+          <span class="feature-link">Modülü Aç →</span>
+        </article>
+
+        <article class="feature-card" data-tab="flags">
+          <div class="feature-icon">🛡️</div>
+          <h2>2. Türk Bayrakları Eşleştirme</h2>
+          <p>
+            16 Büyük Türk Devleti ve Türkiye Cumhuriyeti bayraklarını hafıza kartları veya
+            ikili eşleştirme modlarıyla eğlenerek öğrenin.
+          </p>
+          <span class="feature-link">Oyuna Başla →</span>
+        </article>
+
+        <article class="feature-card" data-tab="cards">
+          <div class="feature-icon">🏛️</div>
+          <h2>3. Kültür Eserleri Kartları</h2>
+          <p>
+            Orhun Yazıtları'ndan Selimiye'ye, Dede Korkut'tan Piri Reis'e kadar önemli eserlerin
+            kartlarını çevirin, hikayesini okuyun veya sesli dinleyin.
+          </p>
+          <span class="feature-link">Kartları Keşfet →</span>
+        </article>
+
+        <article class="feature-card" data-tab="podcasts">
+          <div class="feature-icon">🎧</div>
+          <h2>4. Kültür Podcastleri</h2>
+          <p>
+            10-E sınıfı öğrencilerinin hazırladığı kültürel podcastleri dinleyin veya kendi
+            podcast kaydınızı platforma yükleyerek paylaşın.
+          </p>
+          <span class="feature-link">Podcastleri Dinle →</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 1. AİLE & SESLER ==================== -->
+    <section id="tab-family" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Aile Ağacı & Ata Sesleri</h2>
+          <p>Büyüklerimiz sesli hikayelerini kaydetsin; aile bireyleri kendi bilgilerini girerek dinlesin.</p>
+        </div>
+        <div class="mode-switch">
+          <button class="pill-btn active" data-family-sub="tree">🌳 Aile Ağacım</button>
+          <button class="pill-btn" data-family-sub="record">🎙️ Sesli Hikaye Kaydet</button>
+        </div>
+      </div>
+
+      <!-- Aile Ağacı Görünümü -->
+      <div id="family-sub-tree" class="family-sub active">
+        <div class="card" id="identity-gate">
+          <div class="identity-header">
+            <div>
+              <h3>Aile Bilgilerinizi Girin</h3>
+              <p>Aile ağacınızda hikayesini kaydetmiş kişileri görmek için giriş yapın.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" id="btn-demo-login" type="button">
+              ✨ Örnek Aile ile Dene
+            </button>
+          </div>
+
+          <form id="identity-form" class="form-grid">
+            <div class="form-group">
+              <label for="user-fullname">Ad Soyad</label>
+              <input type="text" id="user-fullname" placeholder="Örn: Zeynep Yılmaz" required />
+            </div>
+            <div class="form-group">
+              <label for="user-family-code">Aile Kodu</label>
+              <input type="text" id="user-family-code" placeholder="Örn: YILMAZ-KUTAHYA" required />
+            </div>
+            <div class="form-group">
+              <label for="user-birthyear">Doğum Yılı</label>
+              <input type="number" id="user-birthyear" placeholder="2004" min="1920" max="2026" required />
+            </div>
+            <div class="form-group">
+              <button type="submit" class="btn btn-primary">Aile Ağacını Aç</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="family-tree-workspace" class="hidden">
+          <div class="active-user-banner">
+            <div>
+              <strong id="welcome-member-name">Hoş geldin</strong>
+              <span id="welcome-family-meta">Aile Kodu</span>
+            </div>
+            <div class="banner-actions">
+              <button class="btn btn-outline btn-sm" id="btn-add-member-toggle">+ Üye Ekle</button>
+              <button class="btn btn-ghost btn-sm" id="btn-logout-family">Çıkış</button>
+            </div>
+          </div>
+
+          <form id="add-member-form" class="card add-member-form hidden">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="new-member-name">Ad Soyad</label>
+                <input type="text" id="new-member-name" placeholder="Örn: Fatma Yılmaz" required />
+              </div>
+              <div class="form-group">
+                <label for="new-member-role">Kuşak</label>
+                <select id="new-member-role" required>
+                  <option value="Büyükler (Dede / Nine)">Büyükler (Dede / Nine)</option>
+                  <option value="Ebeveynler (Anne / Baba / Amca / Teyze)">Ebeveynler (Anne / Baba)</option>
+                  <option value="Genç Kuşak (Ben / Kardeş / Kuzen)">Genç Kuşak (Ben / Kardeş)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="new-member-year">Doğum Yılı</label>
+                <input type="number" id="new-member-year" placeholder="1948" min="1900" max="2026" required />
+              </div>
+              <div class="form-group">
+                <label for="new-member-city">Memleket</label>
+                <input type="text" id="new-member-city" placeholder="Kütahya" required />
+              </div>
+            </div>
+            <div class="form-actions-right">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-member">İptal</button>
+              <button type="submit" class="btn btn-primary btn-sm">Ekle</button>
+            </div>
+          </form>
+
+          <div class="tree-layout">
+            <div class="card">
+              <h3>Aile Bireyleri</h3>
+              <p class="hint-text">Hikayelerini dinlemek için bir kişiye tıklayın.</p>
+              <div id="family-tree-nodes"></div>
+            </div>
+
+            <div class="card">
+              <div id="selected-member-stories">
+                <div class="empty-state">
+                  <span class="empty-icon">🎧</span>
+                  <h4>Bir Aile Üyesi Seçin</h4>
+                  <p>Sol taraftan bir aile bireyi seçerek sesli hikayelerini dinleyebilirsiniz.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sesli Hikaye Kayıt Görünümü (Yaşlı Dostu) -->
+      <div id="family-sub-record" class="family-sub">
+        <div class="card elder-grid">
+          <div class="elder-recorder-box">
+            <div class="recorder-status" id="recorder-status-badge">Kayıt Bekleniyor</div>
+            <div class="recorder-timer" id="recorder-timer">00:00</div>
+
+            <button type="button" class="btn-record-big" id="btn-start-record">
+              🎙️ Kaydı Başlat
+            </button>
+            <button type="button" class="btn-stop-big hidden" id="btn-stop-record">
+              ⏹️ Kaydı Bitir
+            </button>
+
+            <div id="recorded-preview-box" class="recorded-preview hidden">
+              <audio id="recorded-audio-preview" controls></audio>
+            </div>
+
+            <button type="button" class="btn btn-outline btn-sm" id="btn-use-demo-audio" style="margin-top: 1rem;">
+              🎵 Mikrofonsuz Demo Ses Oluştur
+            </button>
+          </div>
+
+          <form id="save-story-form" class="elder-form">
+            <div class="form-group">
+              <label for="story-author-select">Hikayeyi Anlatan</label>
+              <select id="story-author-select" required></select>
+            </div>
+
+            <div class="inline-inputs">
+              <div class="form-group">
+                <label for="story-custom-author">Veya Yeni İsim</label>
+                <input type="text" id="story-custom-author" placeholder="Örn: Mehmet Dede" />
+              </div>
+              <div class="form-group">
+                <label for="story-family-code">Aile Kodu</label>
+                <input type="text" id="story-family-code" value="YILMAZ-KUTAHYA" required />
+              </div>
+            </div>
+
+            <div class="inline-inputs">
+              <div class="form-group">
+                <label for="story-title">Hikaye Başlığı</label>
+                <input type="text" id="story-title" placeholder="Örn: Köy Düğünü Anım" required />
+              </div>
+              <div class="form-group">
+                <label for="story-category">Konu</label>
+                <select id="story-category">
+                  <option value="Çocukluk Anısı">Çocukluk Anısı</option>
+                  <option value="Gelenek & Düğün">Gelenek & Düğün</option>
+                  <option value="Askerlik & Gurbet">Askerlik & Gurbet</option>
+                  <option value="Masal / Türkü">Masal / Türkü</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="story-summary">Kısa Not (İsteğe Bağlı)</label>
+              <textarea id="story-summary" rows="2" placeholder="Torunlara bir öğüt..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">💾 Aile Ağacına Kaydet</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. BAYRAK EŞLEŞTİRME ==================== -->
+    <section id="tab-flags" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Türk Bayrakları Eşleştirme</h2>
+          <p>Tarihî Türk devletlerinin bayraklarını eşleştirerek öğrenin.</p>
+        </div>
+        <div class="game-controls">
+          <select id="flag-game-mode" aria-label="Oyun Modu">
+            <option value="memory">Bayrak ↔ Devlet Eşleştir</option>
+            <option value="pair">İkili Bayrak Eşleştir</option>
+            <option value="quiz-find-flag">Test: İsme Göre Bayrak Bul</option>
+            <option value="quiz-find-name">Test: Bayrağa Göre Devlet Bul</option>
+          </select>
+          <select id="flag-difficulty" aria-label="Zorluk">
+            <option value="6">Kolay (6)</option>
+            <option value="8" selected>Orta (8)</option>
+            <option value="12">Zor (12)</option>
+            <option value="16">Usta (16)</option>
+          </select>
+          <button class="btn btn-primary btn-sm" id="btn-restart-game">🔄 Yenile</button>
+        </div>
+      </div>
+
+      <div class="game-hud">
+        <div class="hud-box"><span id="hud-label-moves">Hamle</span><strong id="game-moves">0</strong></div>
+        <div class="hud-box"><span id="hud-label-matches">Eşleşen</span><strong id="game-matches">0 / 8</strong></div>
+        <div class="hud-box"><span>Süre</span><strong id="game-timer">00:00</strong></div>
+        <div class="hud-box"><span>Puan</span><strong id="game-score">0</strong></div>
+      </div>
+
+      <div id="flag-board" class="flag-board"></div>
+      <div id="flag-quiz-area" class="flag-quiz-area hidden"></div>
+
+      <div id="flag-fact-banner" class="flag-fact-banner hidden">
+        <div class="fact-flag-preview" id="fact-flag-preview"></div>
+        <div>
+          <span class="badge" id="fact-era">Tarih</span>
+          <h4 id="fact-title">Devlet Adı</h4>
+          <p id="fact-desc">Bilgi</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. KÜLTÜR ESERLERİ KARTLARI ==================== -->
+    <section id="tab-cards" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Kültür Eserleri</h2>
+          <p>Kartlara tıklayarak arkasındaki hikayeyi ve bilgiyi okuyun.</p>
+        </div>
+        <span class="cards-progress" id="cards-discovered-count">0 / 12</span>
+      </div>
+
+      <div class="cards-toolbar">
+        <div class="category-pills" id="card-categories">
+          <button class="pill-btn active" data-cat="Tümü">Tümü</button>
+          <button class="pill-btn" data-cat="Edebiyat">Edebiyat</button>
+          <button class="pill-btn" data-cat="Mimari">Mimari</button>
+          <button class="pill-btn" data-cat="Sanat & Gelenek">Sanat</button>
+          <button class="pill-btn" data-cat="Bilim & Tarih">Bilim & Tarih</button>
+        </div>
+        <div class="toolbar-right">
+          <select id="tts-voice-select" class="voice-select" aria-label="Türkçe Ses Seçimi" title="Sesli Okuma Sesi"></select>
+          <input type="search" id="card-search" class="search-input" placeholder="Eser ara..." />
+        </div>
+      </div>
+
+      <div id="culture-cards-grid" class="culture-cards-grid"></div>
+    </section>
+
+    <!-- ==================== 4. PODCASTLER ==================== -->
+    <section id="tab-podcasts" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Kültür Podcastleri</h2>
+          <p>Öğrencilerimizin hazırladığı podcastleri dinleyin veya kendi podcastinizi yükleyin.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-toggle-podcast-form" type="button">+ Podcast Yükle</button>
+      </div>
+
+      <!-- Podcast Yükleme Formu -->
+      <form id="podcast-upload-form" class="card podcast-upload-form hidden">
+        <h3>Yeni Podcast Yükle</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="podcast-author">Hazırlayan (Ad Soyad)</label>
+            <input type="text" id="podcast-author" placeholder="Örn: Ali Yılmaz" required />
+          </div>
+          <div class="form-group">
+            <label for="podcast-class">Sınıf / Grup</label>
+            <input type="text" id="podcast-class" value="10-E" placeholder="Örn: 10-E" required />
+          </div>
+          <div class="form-group">
+            <label for="podcast-title">Podcast Başlığı</label>
+            <input type="text" id="podcast-title" placeholder="Örn: Anadolu Masalları" required />
+          </div>
+          <div class="form-group">
+            <label for="podcast-file">Ses / Medya Dosyası (.mp3, .aac, .mp4, .wav)</label>
+            <input type="file" id="podcast-file" accept="audio/*,video/mp4,.aac,.mp3,.mp4,.m4a,.wav,.ogg" required />
+          </div>
+        </div>
+        <div class="form-group" style="margin-top: 0.75rem;">
+          <label for="podcast-desc">Kısa Açıklama (İsteğe Bağlı)</label>
+          <input type="text" id="podcast-desc" placeholder="Podcastinizin konusu hakkında kısa bilgi..." />
+        </div>
+        <div class="form-actions-right">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-podcast">İptal</button>
+          <button type="submit" class="btn btn-primary btn-sm">📤 Podcasti Yayınla</button>
+        </div>
+      </form>
+
+      <div class="cards-toolbar">
+        <div class="category-pills" id="podcast-filters">
+          <button class="pill-btn active" data-pcat="Tümü">Tümü</button>
+          <button class="pill-btn" data-pcat="10-E">10-E Sınıfı</button>
+          <button class="pill-btn" data-pcat="Yüklenenler">Yüklenenler</button>
+        </div>
+        <input type="search" id="podcast-search" class="search-input" placeholder="Öğrenci veya başlık ara..." />
+      </div>
+
+      <div id="podcasts-grid" class="podcasts-grid"></div>
+    </section>
+
+    <!-- ==================== 5. FLASCARD (ÖZTÜRKÇE KELİMELER) ==================== -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>🃏 Flascard: Öztürkçe Kelimeler</h2>
+          <p>Yabancı kökenli kelimelerin Öztürkçe karşılıklarını çalışın, öğrendiklerinizi işaretleyin.</p>
+        </div>
+        <div class="mode-switch">
+          <button class="pill-btn active" id="btn-fc-study-mode" type="button">🎯 Çalışma Modu</button>
+          <button class="pill-btn" id="btn-fc-grid-mode" type="button">📋 Tüm Kartlar</button>
+        </div>
+      </div>
+
+      <!-- Çalışma Modu (Tekli Büyük Kart) -->
+      <div id="fc-study-view" class="fc-study-view">
+        <div class="fc-progress-row">
+          <span id="fc-progress-text">1 / 18</span>
+          <span class="cards-progress" id="fc-mastered-count">Öğrenilen: 0 / 18</span>
+        </div>
+        <div class="fc-progress-bar">
+          <div class="fc-progress-fill" id="fc-progress-fill"></div>
+        </div>
+
+        <div id="fc-single-stage" class="fc-single-stage"></div>
+
+        <div class="fc-study-controls">
+          <button class="btn btn-ghost btn-sm" id="fc-prev" type="button">◀ Önceki</button>
+          <button class="btn btn-outline btn-sm" id="fc-shuffle" type="button">🔀 Karıştır</button>
+          <button class="btn btn-primary btn-sm" id="fc-mark-known" type="button">✅ Öğrendim</button>
+          <button class="btn btn-ghost btn-sm" id="fc-next" type="button">Sonraki ▶</button>
+        </div>
+      </div>
+
+      <!-- Tüm Kartlar (Izgara Görünümü) -->
+      <div id="fc-grid-view" class="hidden">
+        <div class="cards-toolbar">
+          <div class="category-pills" id="fc-grid-filters">
+            <button class="pill-btn active" data-fcfilter="all" type="button">Tümü</button>
+            <button class="pill-btn" data-fcfilter="todo" type="button">Öğrenilecekler</button>
+            <button class="pill-btn" data-fcfilter="known" type="button">Öğrenilenler</button>
+          </div>
+          <input type="search" id="fc-search" class="search-input" placeholder="Kelime ara..." />
+        </div>
+        <div id="flashcards-grid" class="culture-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. DEYİM & ATASÖZÜ ==================== -->
+    <section id="tab-sayings" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>💬 Deyim, Atasözü ve Aforizmalar</h2>
+          <p>Türkçenin söz varlığını kategoriye göre filtreleyin veya arama yapın.</p>
+        </div>
+      </div>
+      <div class="cards-toolbar">
+        <div class="category-pills" id="saying-filters">
+          <button class="pill-btn active" data-scat="Tümü">Tümü</button>
+          <button class="pill-btn" data-scat="Deyim">Deyim</button>
+          <button class="pill-btn" data-scat="Atasözü">Atasözü</button>
+          <button class="pill-btn" data-scat="Aforizma">Aforizma</button>
+        </div>
+        <input type="search" id="saying-search" class="search-input" placeholder="Deyim, atasözü veya anlam ara..." />
+      </div>
+      <div id="sayings-grid" class="culture-grid"></div>
+    </section>
+
+    <!-- ==================== 7. ESKİ METİNLER ==================== -->
+    <section id="tab-quotes" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>📜 Eski Türk Metinleri & Yazıtlar</h2>
+          <p>Tarihî Türk metinlerinden özgün alıntılar, dönemleri ve günümüz Türkçesiyle anlamları.</p>
+        </div>
+      </div>
+      <div id="quotes-grid" class="culture-grid"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
