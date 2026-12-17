@@ -46,6 +46,8 @@
   // ==================== INIT ====================
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
+    initFontScale();
+    initSidebar();
     initTurkishVoices();
     initNavigation();
     initFamilyModule();
@@ -56,8 +58,74 @@
     initSayingsModule();
     initQuotesModule();
     initDailyNotification();
+    renderDailySpotlight();
     updateHomeStats();
   });
+
+  function initSidebar() {
+    const toggleBtn = document.getElementById("btn-sidebar-toggle");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        if (window.innerWidth <= 820) {
+          document.body.classList.toggle("sidebar-open");
+        } else {
+          document.body.classList.toggle("sidebar-collapsed");
+        }
+      });
+    }
+    document.querySelectorAll(".sidebar-nav .nav-btn, .sidebar-header .brand").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (window.innerWidth <= 820) {
+          document.body.classList.remove("sidebar-open");
+        }
+      });
+    });
+  }
+
+  function initFontScale() {
+    const FONT_KEY = "kulturk_font_scale_v1";
+    let scale = parseFloat(localStorage.getItem(FONT_KEY) || "1");
+    const applyScale = () => {
+      document.documentElement.style.fontSize = `${Math.round(scale * 16)}px`;
+    };
+    applyScale();
+
+    const incBtn = document.getElementById("btn-font-inc");
+    const decBtn = document.getElementById("btn-font-dec");
+    if (incBtn) {
+      incBtn.addEventListener("click", () => {
+        scale = Math.min(1.35, +(scale + 0.08).toFixed(2));
+        localStorage.setItem(FONT_KEY, String(scale));
+        applyScale();
+      });
+    }
+    if (decBtn) {
+      decBtn.addEventListener("click", () => {
+        scale = Math.max(0.85, +(scale - 0.08).toFixed(2));
+        localStorage.setItem(FONT_KEY, String(scale));
+        applyScale();
+      });
+    }
+  }
+
+  function renderDailySpotlight() {
+    const quoteEl = document.getElementById("spotlight-quote");
+    const sourceEl = document.getElementById("spotlight-source");
+    if (!quoteEl || !sourceEl) return;
+
+    const quotes = typeof OLD_TURKISH_QUOTES !== "undefined" ? OLD_TURKISH_QUOTES : [];
+    const sayings = typeof PROVERBS_AND_SAYINGS !== "undefined" ? PROVERBS_AND_SAYINGS : [];
+    const pool = [
+      ...quotes.map((q) => ({ text: q.meaning, source: `${q.source} (${q.era})` })),
+      ...sayings.map((s) => ({ text: s.text, source: `${s.type} — ${s.meaning}` })),
+    ];
+    if (!pool.length) return;
+
+    const dayIndex = Math.floor(Date.now() / 86400000) % pool.length;
+    const item = pool[dayIndex];
+    quoteEl.textContent = `“${item.text}”`;
+    sourceEl.textContent = item.source;
+  }
 
   function initTheme() {
     const btn = document.getElementById("btn-theme-toggle");
