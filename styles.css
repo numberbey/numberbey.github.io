@@ -1872,3 +1872,14 @@ body.sidebar-collapsed .sidebar {
     padding: 1rem 0.75rem;
   }
 }
+
+/* ==================== KESKİN KÖŞELER (YUVARLATMA YOK) ==================== */
+:root {
+  --radius: 0px;
+}
+
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
