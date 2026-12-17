@@ -13,122 +13,98 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Sade Üst Menü -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <button class="brand" data-tab="home" aria-label="Ana Sayfa" style="background:none;border:none;cursor:pointer;padding:0;text-align:left;">
-        <span class="brand-emblem" aria-hidden="true">☪</span>
-        <div>
-          <strong>KÜLTÜRK</strong>
-          <small>Nesilden Nesile Türk Kültürü</small>
-        </div>
-      </button>
+  <div class="app-shell">
+    <!-- Açılır-Kapanır Sol Yan Menü (Sidebar) -->
+    <aside id="sidebar" class="sidebar" aria-label="Yan Menü">
+      <div class="sidebar-header">
+        <button class="brand" data-tab="home" aria-label="Ana Sayfa" type="button">
+          <span class="brand-emblem" aria-hidden="true">☪</span>
+          <div class="brand-text">
+            <strong>KÜLTÜRK</strong>
+            <small>Nesilden Nesile</small>
+          </div>
+        </button>
+      </div>
 
-      <nav class="nav-links" aria-label="Ana Menü">
-        <button class="nav-btn active" data-tab="home">Ana Sayfa</button>
+      <nav class="sidebar-nav" aria-label="Ana Menü">
+        <button class="nav-btn active" data-tab="home">🏠 Ana Sayfa</button>
         <button class="nav-btn" data-tab="family">🎙️ Aile & Sesler</button>
         <button class="nav-btn" data-tab="flags">🚩 Bayrak Oyunu</button>
         <button class="nav-btn" data-tab="cards">📜 Kültür Kartları</button>
         <button class="nav-btn" data-tab="podcasts">🎧 Podcastler</button>
         <button class="nav-btn" data-tab="flashcards">🃏 Flascard</button>
         <button class="nav-btn" data-tab="sayings">💬 Deyim & Atasözü</button>
-        <button class="nav-btn" data-tab="quotes">📜 Eski Metinler</button>
-        <button class="btn btn-outline btn-sm" id="btn-daily-notif" type="button" title="Günlük Kültür Bildirimi">🔔 Günlük Bildirim</button>
-        <button class="theme-toggle-btn" id="btn-theme-toggle" type="button" aria-label="Karanlık Modu Aç/Kapat" title="Tema Değiştir">🌙</button>
+        <button class="nav-btn" data-tab="quotes">📖 Eski Metinler</button>
       </nav>
-    </div>
-  </header>
+    </aside>
 
-  <main class="container main-content">
-    <!-- ==================== ANA SAYFA (KARŞILAMA MENÜSÜ) ==================== -->
-    <section id="tab-home" class="tab-panel active">
-      <div class="hero">
-        <div class="hero-badge">Kültürel Miras Platformu</div>
-        <h1>Köklerimizden Geleceğe:<br /><span>Türk Kültürünü Yaşat</span></h1>
-        <p class="hero-desc">
-          Türk Kültürünün Yaşatılması ve Bu Değerlerin Sanal Ortamda Kayıt Altına Alınarak Nesilden Nesile Aktarılması.
-        </p>
-        <div class="hero-actions">
-          <button class="btn btn-primary" data-tab="family">🎙️ Aile Hikayelerine Git</button>
-          <button class="btn btn-outline" data-tab="flags">🚩 Bayrak Oyunu Oyna</button>
-        </div>
-        <div id="daily-notif-bar" class="card" style="margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; text-align: left;">
-          <div>
-            <strong>🔔 Günlük Türk Kültürü Bildirimi</strong>
-            <p id="notif-status" class="muted" style="margin: 0.25rem 0 0; font-size: 0.9rem;">Her gün yeni bir Türk kültürü bilgisi, atasözü veya Öztürkçe kelime bildirimi alın.</p>
+    <div class="app-main">
+      <!-- Sade Üst Çubuk -->
+      <header class="topbar">
+        <button class="icon-btn" id="btn-sidebar-toggle" type="button" aria-label="Menüyü Aç/Kapat" title="Menü">☰</button>
+        <div class="topbar-actions">
+          <div class="font-controls" aria-label="Yazı Boyutu">
+            <button class="icon-btn" id="btn-font-dec" type="button" title="Yazıyı Küçült">A-</button>
+            <button class="icon-btn" id="btn-font-inc" type="button" title="Yazıyı Büyüt">A+</button>
           </div>
-          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <button class="btn btn-primary btn-sm" id="btn-enable-notif" type="button">🔔 Bildirimleri Aç</button>
-            <button class="btn btn-outline btn-sm" id="btn-test-notif" type="button">Test Bildirimi Gönder</button>
+          <button class="btn btn-outline btn-sm" id="btn-daily-notif" type="button" title="Günlük Kültür Bildirimi">🔔 Bildirim</button>
+          <button class="theme-toggle-btn" id="btn-theme-toggle" type="button" aria-label="Karanlık Modu Aç/Kapat" title="Tema Değiştir">🌙</button>
+        </div>
+      </header>
+
+      <main class="container main-content">
+        <!-- ==================== ANA SAYFA (KARŞILAMA MENÜSÜ) ==================== -->
+        <section id="tab-home" class="tab-panel active">
+          <div class="hero">
+            <h1>KÜLTÜRK</h1>
+            <p class="hero-desc">
+              Türk Kültürünün Yaşatılması ve Bu Değerlerin Sanal Ortamda Kayıt Altına Alınarak Nesilden Nesile Aktarılması.
+            </p>
+            <div id="daily-notif-bar" class="notif-inline">
+              <span id="notif-status" class="muted">Her gün yeni bir Türk kültürü bilgisi bildirimi alın.</span>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button class="btn btn-primary btn-sm" id="btn-enable-notif" type="button">🔔 Bildirimleri Aç</button>
+                <button class="btn btn-outline btn-sm" id="btn-test-notif" type="button">Test</button>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="stats-bar">
-        <div class="stat-item">
-          <strong id="stat-stories">0</strong>
-          <span>Kayıtlı Ata Hikayesi</span>
-        </div>
-        <div class="stat-item">
-          <strong id="stat-members">0</strong>
-          <span>Aile Ağacı Üyesi</span>
-        </div>
-        <div class="stat-item">
-          <strong id="stat-flags">17</strong>
-          <span>Tarihî Türk Bayrağı</span>
-        </div>
-        <div class="stat-item">
-          <strong id="stat-cards">12</strong>
-          <span>Kültür Eseri Kartı</span>
-        </div>
-        <div class="stat-item">
-          <strong id="stat-podcasts">10</strong>
-          <span>Öğrenci Podcasti</span>
-        </div>
-      </div>
+          <div id="daily-spotlight" class="daily-spotlight card">
+            <span class="badge">Günün Sözü</span>
+            <blockquote id="spotlight-quote">Yükleniyor...</blockquote>
+            <small id="spotlight-source"></small>
+          </div>
 
-      <div class="feature-grid">
-        <article class="feature-card" data-tab="family">
-          <div class="feature-icon">🌳</div>
-          <h2>1. Ata Sesleri & Aile Ağacı</h2>
-          <p>
-            Yaşlılarımız büyük butonlu ses kaydedici ile anılarını kaydetsin; aile bireyleri kendi bilgilerini
-            girerek soy ağacındaki büyüklerin hikayelerini dinlesin.
-          </p>
-          <span class="feature-link">Modülü Aç →</span>
-        </article>
+          <div class="feature-grid">
+            <article class="feature-card" data-tab="family">
+              <div class="feature-icon">🎙️</div>
+              <h2>Ata Sesleri & Aile Ağacı</h2>
+              <p>Büyüklerimizin sesli anılarını kaydedin ve aile ağacınızdan dinleyin.</p>
+              <span class="feature-link">Aç →</span>
+            </article>
 
-        <article class="feature-card" data-tab="flags">
-          <div class="feature-icon">🛡️</div>
-          <h2>2. Türk Bayrakları Eşleştirme</h2>
-          <p>
-            16 Büyük Türk Devleti ve Türkiye Cumhuriyeti bayraklarını hafıza kartları veya
-            ikili eşleştirme modlarıyla eğlenerek öğrenin.
-          </p>
-          <span class="feature-link">Oyuna Başla →</span>
-        </article>
+            <article class="feature-card" data-tab="flags">
+              <div class="feature-icon">🚩</div>
+              <h2>Türk Bayrakları Oyunu</h2>
+              <p>38 tarihî ve çağdaş Türk bayrağını eşleştirin veya test çözün.</p>
+              <span class="feature-link">Oyna →</span>
+            </article>
 
-        <article class="feature-card" data-tab="cards">
-          <div class="feature-icon">🏛️</div>
-          <h2>3. Kültür Eserleri Kartları</h2>
-          <p>
-            Orhun Yazıtları'ndan Selimiye'ye, Dede Korkut'tan Piri Reis'e kadar önemli eserlerin
-            kartlarını çevirin, hikayesini okuyun veya sesli dinleyin.
-          </p>
-          <span class="feature-link">Kartları Keşfet →</span>
-        </article>
+            <article class="feature-card" data-tab="cards">
+              <div class="feature-icon">📜</div>
+              <h2>Kültür Eserleri</h2>
+              <p>20 önemli eserin hikayesini ve bilgisini kartları çevirerek keşfedin.</p>
+              <span class="feature-link">Keşfet →</span>
+            </article>
 
-        <article class="feature-card" data-tab="podcasts">
-          <div class="feature-icon">🎧</div>
-          <h2>4. Kültür Podcastleri</h2>
-          <p>
-            10-E sınıfı öğrencilerinin hazırladığı kültürel podcastleri dinleyin veya kendi
-            podcast kaydınızı platforma yükleyerek paylaşın.
-          </p>
-          <span class="feature-link">Podcastleri Dinle →</span>
-        </article>
-      </div>
-    </section>
+            <article class="feature-card" data-tab="flashcards">
+              <div class="feature-icon">🃏</div>
+              <h2>Flascard (Öztürkçe)</h2>
+              <p>Günlük yabancı kelimelerin Öztürkçe karşılıklarını çalışın.</p>
+              <span class="feature-link">Çalış →</span>
+            </article>
+          </div>
+        </section>
 
     <!-- ==================== 1. AİLE & SESLER ==================== -->
     <section id="tab-family" class="tab-panel">
@@ -504,8 +480,9 @@
       </div>
       <div id="quotes-grid" class="culture-grid"></div>
     </section>
-  </main>
-
+      </main>
+    </div>
+  </div>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
