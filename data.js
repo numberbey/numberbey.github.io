@@ -594,6 +594,16 @@ const CULTURE_WORKS = [
 // Modül 4: 10-E Sınıfı Öğrenci Podcastleri
 const DEFAULT_PODCASTS = [
   {
+    id: "pod-10e-11",
+    author: "Almira Janset",
+    title: "Almira Janset — Kültür Podcasti",
+    className: "10-E",
+    format: "OGG",
+    desc: "10-E sınıfı öğrencisi Almira Janset tarafından hazırlanan kültür podcasti.",
+    src: "Podcasts/10-E/Almira%20Janset.ogg",
+    isUploaded: false,
+  },
+  {
     id: "pod-10e-1",
     author: "Aslı Begüm",
     title: "Aslı Begüm — Kültür Podcasti",
@@ -601,6 +611,16 @@ const DEFAULT_PODCASTS = [
     format: "MP4",
     desc: "10-E sınıfı öğrencisi Aslı Begüm tarafından hazırlanan kültür podcasti.",
     src: "Podcasts/10-E/Asl%C4%B1%20Beg%C3%BCm.mp4",
+    isUploaded: false,
+  },
+  {
+    id: "pod-10e-12",
+    author: "Ayşe Atan",
+    title: "Ayşe Atan — Kültür Podcasti",
+    className: "10-E",
+    format: "MP4",
+    desc: "10-E sınıfı öğrencisi Ayşe Atan tarafından hazırlanan kültür podcasti.",
+    src: "Podcasts/10-E/Ay%C5%9Fe%20Atan.mp4",
     isUploaded: false,
   },
   {
@@ -634,6 +654,16 @@ const DEFAULT_PODCASTS = [
     isUploaded: false,
   },
   {
+    id: "pod-10e-13",
+    author: "Derin Su",
+    title: "Derin Su — Kültür Podcasti",
+    className: "10-E",
+    format: "MP4",
+    desc: "10-E sınıfı öğrencisi Derin Su tarafından hazırlanan kültür podcasti.",
+    src: "Podcasts/10-E/Derin%20Su.mp4",
+    isUploaded: false,
+  },
+  {
     id: "pod-10e-5",
     author: "Ela Bulut",
     title: "Ela Bulut — Kültür Podcasti",
@@ -644,16 +674,6 @@ const DEFAULT_PODCASTS = [
     isUploaded: false,
   },
   {
-    id: "pod-10e-6",
-    author: "Muhammed Umut Yay",
-    title: "Muhammed Umut Yay — Kültür Podcasti",
-    className: "10-E",
-    format: "MP4",
-    desc: "10-E sınıfı öğrencisi Muhammed Umut Yay tarafından hazırlanan kültür podcasti.",
-    src: "Podcasts/10-E/Muhammed%20Umut%20Yay.mp4",
-    isUploaded: false,
-  },
-  {
     id: "pod-10e-7",
     author: "Muhammed Çınar Akyol",
     title: "Muhammed Çınar Akyol — Kültür Podcasti",
@@ -661,6 +681,16 @@ const DEFAULT_PODCASTS = [
     format: "MP4",
     desc: "10-E sınıfı öğrencisi Muhammed Çınar Akyol tarafından hazırlanan kültür podcasti.",
     src: "Podcasts/10-E/Muhammed%20%C3%87%C4%B1nar%20Akyol.mp4",
+    isUploaded: false,
+  },
+  {
+    id: "pod-10e-14",
+    author: "Naime Eylül",
+    title: "Naime Eylül — Kültür Podcasti",
+    className: "10-E",
+    format: "OGG",
+    desc: "10-E sınıfı öğrencisi Naime Eylül tarafından hazırlanan kültür podcasti.",
+    src: "Podcasts/10-E/Naime%20Eyl%C3%BCl.ogg",
     isUploaded: false,
   },
   {
