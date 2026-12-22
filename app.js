@@ -1168,16 +1168,17 @@
 
     filtered.forEach((pod) => {
       const card = document.createElement("article");
-      card.className = "podcast-card";
+      card.className = pod.featured ? "podcast-card podcast-card-featured" : "podcast-card";
       card.innerHTML = `
         <div class="podcast-card-header">
-          <div class="podcast-avatar" aria-hidden="true">🎙️</div>
+          <div class="podcast-avatar" aria-hidden="true">${pod.featured ? "⭐" : "🎙️"}</div>
           <div class="podcast-meta-info">
             <h3 title="${escapeHtml(pod.title)}">${escapeHtml(pod.title)}</h3>
             <small>${escapeHtml(pod.author)}</small>
           </div>
         </div>
         <div class="podcast-badges">
+          ${pod.featured ? '<span class="badge badge-featured">Öne Çıkan</span>' : ""}
           <span class="badge">${escapeHtml(pod.className)}</span>
           <span class="badge">${escapeHtml(pod.format)}</span>
           ${pod.isUploaded ? '<span class="badge">Yeni Yükleme</span>' : ""}
