@@ -594,6 +594,17 @@ const CULTURE_WORKS = [
 // Modül 4: 10-E Sınıfı Öğrenci Podcastleri
 const DEFAULT_PODCASTS = [
   {
+    id: "pod-10e-ali",
+    author: "Ali HURMANLI",
+    title: "Ali HURMANLI — Özel Kültür Podcasti",
+    className: "10-E",
+    format: "MP3",
+    featured: true,
+    desc: "10-E sınıfının öne çıkan özel kültür podcasti — Ali HURMANLI tarafından hazırlanmıştır.",
+    src: "Podcasts/10-E/Ali%20HURMANLI.mp3",
+    isUploaded: false,
+  },
+  {
     id: "pod-10e-11",
     author: "Almira Janset",
     title: "Almira Janset — Kültür Podcasti",
@@ -664,6 +675,16 @@ const DEFAULT_PODCASTS = [
     isUploaded: false,
   },
   {
+    id: "pod-10e-15",
+    author: "Diyar Hekim Kaymaz",
+    title: "Diyar Hekim Kaymaz — Kültür Podcasti",
+    className: "10-E",
+    format: "OGG",
+    desc: "10-E sınıfı öğrencisi Diyar Hekim Kaymaz tarafından hazırlanan kültür podcasti.",
+    src: "Podcasts/10-E/Diyar%20Hekim%20Kaymaz.ogg",
+    isUploaded: false,
+  },
+  {
     id: "pod-10e-5",
     author: "Ela Bulut",
     title: "Ela Bulut — Kültür Podcasti",
@@ -671,6 +692,16 @@ const DEFAULT_PODCASTS = [
     format: "MP3",
     desc: "10-E sınıfı öğrencisi Ela Bulut tarafından hazırlanan kültür podcasti.",
     src: "Podcasts/10-E/Ela%20Bulut.mp3",
+    isUploaded: false,
+  },
+  {
+    id: "pod-10e-16",
+    author: "Muhammed Talha Gül",
+    title: "Muhammed Talha Gül — Kültür Podcasti",
+    className: "10-E",
+    format: "OGG",
+    desc: "10-E sınıfı öğrencisi Muhammed Talha Gül tarafından hazırlanan kültür podcasti.",
+    src: "Podcasts/10-E/Muhammed%20Talha%20G%C3%BCl.ogg",
     isUploaded: false,
   },
   {
@@ -694,6 +725,16 @@ const DEFAULT_PODCASTS = [
     isUploaded: false,
   },
   {
+    id: "pod-10e-17",
+    author: "Nehir Alan",
+    title: "Nehir Alan — Kültür Podcasti",
+    className: "10-E",
+    format: "OGG",
+    desc: "10-E sınıfı öğrencisi Nehir Alan tarafından hazırlanan kültür podcasti.",
+    src: "Podcasts/10-E/Nehir%20Alan.ogg",
+    isUploaded: false,
+  },
+  {
     id: "pod-10e-8",
     author: "Yezda Adsoy",
     title: "Yezda Adsoy — Kültür Podcasti",
@@ -701,6 +742,16 @@ const DEFAULT_PODCASTS = [
     format: "AAC",
     desc: "10-E sınıfı öğrencisi Yezda Adsoy tarafından hazırlanan kültür podcasti.",
     src: "Podcasts/10-E/Yezda%20Adsoy.aac",
+    isUploaded: false,
+  },
+  {
+    id: "pod-10e-18",
+    author: "Zehra Sedef Dokan",
+    title: "Zehra Sedef Dokan — Kültür Podcasti",
+    className: "10-E",
+    format: "OGG",
+    desc: "10-E sınıfı öğrencisi Zehra Sedef Dokan tarafından hazırlanan kültür podcasti.",
+    src: "Podcasts/10-E/Zehra%20Sedef%20Dokan.ogg",
     isUploaded: false,
   },
   {
