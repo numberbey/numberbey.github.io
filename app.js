@@ -162,8 +162,46 @@
     return structuredClone(DEFAULT_FAMILIES);
   }
 
-  function saveFamilies() {
+  function getCloudBaseUrl() {
+    if (typeof FIREBASE_DB_URL === "string" && FIREBASE_DB_URL.trim().startsWith("http")) {
+      return FIREBASE_DB_URL.trim().replace(/\/+$/, "");
+    }
+    return "";
+  }
+
+  async function fetchFamilyFromCloud(familyCode) {
+    const base = getCloudBaseUrl();
+    if (!base) return null;
+    try {
+      const res = await fetch(`${base}/families/${encodeURIComponent(familyCode)}.json`);
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    }
+  }
+
+  async function syncFamilyToCloud(familyCode) {
+    const base = getCloudBaseUrl();
+    if (!base || !families[familyCode]) return;
+    try {
+      await fetch(`${base}/families/${encodeURIComponent(familyCode)}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(families[familyCode]),
+      });
+    } catch {
+      // Çevrimdışı durumda localStorage ile devam eder
+    }
+  }
+
+  function saveFamilies(changedCode = null) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(families));
+    if (changedCode) {
+      syncFamilyToCloud(changedCode);
+    } else if (currentUser && currentUser.familyCode) {
+      syncFamilyToCloud(currentUser.familyCode);
+    }
     updateHomeStats();
   }
 
@@ -219,14 +257,6 @@
       });
     });
 
-    // Örnek aile ile giriş
-    document.getElementById("btn-demo-login").addEventListener("click", () => {
-      document.getElementById("user-fullname").value = "Zeynep Yılmaz";
-      document.getElementById("user-family-code").value = "YILMAZ-KUTAHYA";
-      document.getElementById("user-birthyear").value = "2004";
-      loginToFamily("Zeynep Yılmaz", "YILMAZ-KUTAHYA", 2004);
-    });
-
     // Kimlik formu ile giriş
     document.getElementById("identity-form").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -278,7 +308,16 @@
     populateAuthorSelect();
   }
 
-  function loginToFamily(fullName, familyCode, birthYear) {
+  async function loginToFamily(fullName, familyCode, birthYear) {
+    const cloudData = await fetchFamilyFromCloud(familyCode);
+    if (cloudData && Array.isArray(cloudData.members)) {
+      families[familyCode] = {
+        familyName: cloudData.familyName || `${familyCode} Aile Ağacı`,
+        members: cloudData.members || [],
+        stories: cloudData.stories || [],
+      };
+    }
+
     if (!families[familyCode]) {
       families[familyCode] = {
         familyName: `${familyCode} Aile Ağacı`,
@@ -293,7 +332,7 @@
         ],
         stories: [],
       };
-      saveFamilies();
+      saveFamilies(familyCode);
     } else {
       // Kullanıcı ailede yoksa otomatik ekle
       const exists = families[familyCode].members.some(
@@ -307,7 +346,9 @@
           birthYear: birthYear || 2000,
           city: "Türkiye",
         });
-        saveFamilies();
+        saveFamilies(familyCode);
+      } else {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(families));
       }
     }
 
@@ -432,10 +473,16 @@
 
   function populateAuthorSelect() {
     const select = document.getElementById("story-author-select");
-    const code = currentUser ? currentUser.familyCode : "YILMAZ-KUTAHYA";
-    const fam = families[code] || Object.values(families)[0];
+    const code = currentUser ? currentUser.familyCode : null;
+    const fam = (code && families[code]) || Object.values(families)[0];
     select.innerHTML = "";
-    if (!fam) return;
+    if (!fam || !fam.members.length) {
+      const opt = document.createElement("option");
+      opt.value = "";
+      opt.textContent = "Aşağıya yeni isim yazın";
+      select.appendChild(opt);
+      return;
+    }
     fam.members.forEach((m) => {
       const opt = document.createElement("option");
       opt.value = m.id;
@@ -550,7 +597,7 @@
       };
 
       fam.stories.unshift(newStory);
-      saveFamilies();
+      saveFamilies(famCode);
 
       // Sıfırla ve bilgilendir
       recordedAudioDataUrl = null;
