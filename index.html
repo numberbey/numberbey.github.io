@@ -125,11 +125,8 @@
           <div class="identity-header">
             <div>
               <h3>Aile Bilgilerinizi Girin</h3>
-              <p>Aile ağacınızda hikayesini kaydetmiş kişileri görmek için giriş yapın.</p>
+              <p>Aile ağacınızda hikayesini kaydetmiş kişileri görmek veya yeni ses eklemek için giriş yapın.</p>
             </div>
-            <button class="btn btn-outline btn-sm" id="btn-demo-login" type="button">
-              ✨ Örnek Aile ile Dene
-            </button>
           </div>
 
           <form id="identity-form" class="form-grid">
@@ -248,7 +245,7 @@
               </div>
               <div class="form-group">
                 <label for="story-family-code">Aile Kodu</label>
-                <input type="text" id="story-family-code" value="YILMAZ-KUTAHYA" required />
+                <input type="text" id="story-family-code" placeholder="Örn: KAYA-ANKARA" required />
               </div>
             </div>
 
@@ -483,6 +480,7 @@
       </main>
     </div>
   </div>
+  <script src="cloud-config.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
