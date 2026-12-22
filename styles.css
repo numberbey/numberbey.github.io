@@ -1883,3 +1883,29 @@ body.sidebar-collapsed .sidebar {
 *::after {
   border-radius: 0 !important;
 }
+
+/* ==================== ÖNE ÇIKAN PODCAST (3 SÜTUN) ==================== */
+.podcast-card-featured {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-soft) 100%);
+  border: 2px solid var(--crimson);
+  border-left: 6px solid var(--crimson);
+  padding: 1.5rem;
+}
+
+.podcast-card-featured .podcast-avatar {
+  width: 56px;
+  height: 56px;
+  font-size: 1.6rem;
+  background: linear-gradient(135deg, var(--crimson), var(--teal));
+}
+
+.podcast-card-featured .podcast-meta-info h3 {
+  font-size: 1.5rem;
+  color: var(--crimson);
+}
+
+.badge-featured {
+  background: var(--crimson);
+  color: #fff;
+}
