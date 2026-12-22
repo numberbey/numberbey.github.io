@@ -1149,7 +1149,10 @@
       if (!file) return;
 
       const author = document.getElementById("podcast-author").value.trim();
-      const className = document.getElementById("podcast-class").value.trim() || "Genel";
+      let className = document.getElementById("podcast-class").value.trim() || "Topluluk";
+      if (className.replace(/[-\s]/g, "").toUpperCase() === "10E") {
+        className = "Topluluk";
+      }
       const title = document.getElementById("podcast-title").value.trim();
       const desc = document.getElementById("podcast-desc").value.trim();
       const ext = (file.name.split(".").pop() || "SES").toUpperCase();
@@ -1172,7 +1175,6 @@
       });
 
       uploadForm.reset();
-      document.getElementById("podcast-class").value = "10-E";
       uploadForm.classList.add("hidden");
       updateHomeStats();
       renderPodcasts();
@@ -1660,9 +1662,12 @@
     const list = typeof PROVERBS_AND_SAYINGS !== "undefined" ? PROVERBS_AND_SAYINGS : [];
     grid.innerHTML = "";
 
+    const getCat = (item) => item.type || item.category || "Söz";
+
     const filtered = list.filter((item) => {
-      const catMatch = activeSayingCategory === "Tümü" || item.category === activeSayingCategory;
-      const text = `${item.text || ""} ${item.meaning || ""} ${item.category || ""}`.toLowerCase();
+      const cat = getCat(item);
+      const catMatch = activeSayingCategory === "Tümü" || cat === activeSayingCategory;
+      const text = `${item.text || ""} ${item.meaning || ""} ${item.author || ""} ${cat}`.toLowerCase();
       const searchMatch = !sayingSearchQuery || text.includes(sayingSearchQuery);
       return catMatch && searchMatch;
     });
@@ -1672,15 +1677,39 @@
       return;
     }
 
-    filtered.forEach((item) => {
-      const card = document.createElement("article");
-      card.className = "card";
-      card.innerHTML = `
-        <span class="culture-era">${escapeHtml(item.category || "Söz")}</span>
-        <h3 style="margin: 0.4rem 0;">${escapeHtml(item.text || "")}</h3>
-        <p class="muted">${escapeHtml(item.meaning || "")}</p>
+    const categories = activeSayingCategory === "Tümü"
+      ? ["Deyim", "Atasözü", "Aforizma"]
+      : [activeSayingCategory];
+
+    const labels = {
+      Deyim: "💬 Deyimler",
+      Atasözü: "🌿 Atasözleri",
+      Aforizma: "✨ Aforizmalar",
+    };
+
+    categories.forEach((catName) => {
+      const items = filtered.filter((item) => getCat(item) === catName);
+      if (!items.length) return;
+
+      const sectionHeader = document.createElement("div");
+      sectionHeader.style.cssText = "grid-column: 1 / -1; display:flex; align-items:center; justify-content:space-between; border-bottom: 2px solid var(--border); padding-bottom: 0.4rem; margin-top: 0.5rem;";
+      sectionHeader.innerHTML = `
+        <h3 style="margin:0; color:var(--teal-dark);">${labels[catName] || escapeHtml(catName)}</h3>
+        <span class="badge">${items.length} adet</span>
       `;
-      grid.appendChild(card);
+      grid.appendChild(sectionHeader);
+
+      items.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <span class="badge">${escapeHtml(getCat(item))}</span>
+          <h3 style="margin: 0.5rem 0 0.35rem;">${escapeHtml(item.text || "")}</h3>
+          <p class="muted" style="margin:0;">${escapeHtml(item.meaning || "")}</p>
+          ${item.author ? `<small class="muted" style="display:block;margin-top:0.45rem;">— ${escapeHtml(item.author)}</small>` : ""}
+        `;
+        grid.appendChild(card);
+      });
     });
   }
 
